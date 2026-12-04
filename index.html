@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para mi Estefany ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #240016, #65002f, #16000e);
+    color: white;
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+    padding: 25px;
+}
+
+.carta {
+    width: 100%;
+    max-width: 700px;
+    padding: 40px 30px;
+    border: 1px solid #ff8ab5;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.09);
+    box-shadow: 0 0 35px #ff277b55;
+    backdrop-filter: blur(10px);
+    z-index: 2;
+}
+
+h1 {
+    color: #ff9ec5;
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #ff4b91;
+}
+
+h2 {
+    color: #ffd1e2;
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+button {
+    background: #ff438b;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff79ac;
+    transform: scale(1.06);
+}
+
+#mensaje {
+    display: none;
+    animation: aparecer 1.5s;
+    margin-top: 25px;
+}
+
+.reproductor {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+}
+
+audio {
+    width: 100%;
+    margin: 15px 0;
+}
+
+#nombreCancion {
+    color: #ffc1da;
+    font-size: 17px;
+}
+
+.corazon {
+    position: fixed;
+    bottom: -30px;
+    animation: flotar 7s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes flotar {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 36px;
+    }
+
+    p {
+        font-size: 17px;
+    }
+
+    .carta {
+        padding: 30px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+
+    <h1>❤️ ESTEFANY ❤️</h1>
+
+    <h2>Una carta escrita desde mi corazón</h2>
+
+    <p>
+        Hay personas que llegan a nuestra vida
+        y la hacen mucho más bonita...
+        Tú eres una de ellas. 🌹
+    </p>
+
+    <button onclick="abrirCarta()">
+        💌 Abrir mi carta
+    </button>
+
+    <div id="mensaje">
+
+        <p>Mi amor Estefany: ❤️</p>
+
+        <p>
+            Te conocí y desde ese momento me gustaste.
+            Quiero que sepas lo especial que eres para mí.
+            Desde que llegaste a mi vida, cada momento
+            tiene un significado diferente.
+        </p>
+
+        <p>
+            No necesito un día especial para decirte
+            cuánto te quiero. Quiero recordarte que eres
+            una persona maravillosa y que me haces
+            sonreír incluso en los días difíciles.
+        </p>
+
+        <p>
+            Si pudiera elegir nuevamente a alguien
+            para compartir mis momentos, te elegiría
+            a ti una y mil veces. ❤️
+        </p>
+
+        <p>
+            Gracias por existir, por tu cariño y por
+            formar parte de mi vida.
+        </p>
+
+        <h2>Te amo muchísimo, Estefany. 💗</h2>
+
+        <h2>Con todo mi amor. ❤️</h2>
+
+    </div>
+
+    <div class="reproductor">
+
+        <h2>🎶 Nuestra música 🎶</h2>
+
+        <p id="nombreCancion">
+            Nuestra primera canción ❤️
+        </p>
+
+        <audio id="musica" controls preload="metadata">
+        </audio>
+
+        <div>
+            <button onclick="anteriorCancion()">
+                ⏮ Anterior
+            </button>
+
+            <button onclick="siguienteCancion()">
+                ⏭ Siguiente
+            </button>
+        </div>
+
+        <p id="contador" style="font-size:14px;">
+            Canción 1 de 4
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+// ABRIR CARTA
+function abrirCarta() {
+    document.getElementById("mensaje").style.display = "block";
+}
+
+// LISTA DE CANCIONES
+const canciones = [
+    {
+        nombre: "Nuestra primera canción ❤️",
+        archivo: "./privado.mp4"
+    },
+    {
+        nombre: "Una canción para ti 💗",
+        archivo: "./cancion.mp3.mp4"
+    },
+    {
+        nombre: "Reik - Para mi amor 🌹",
+        archivo: "./reik.mp4"
+    },
+    {
+        nombre: "Te amo, Estefany 💕",
+        archivo: "./te amo.mp4"
+    }
+];
+
+let indice = 0;
+
+const reproductor = document.getElementById("musica");
+
+// CARGAR CANCIÓN
+function cargarCancion() {
+
+    reproductor.src = canciones[indice].archivo;
+
+    document.getElementById("nombreCancion").textContent =
+        canciones[indice].nombre;
+
+    document.getElementById("contador").textContent =
+        "Canción " + (indice + 1) + " de " + canciones.length;
+
+    reproductor.load();
+}
+
+// REPRODUCIR
+function reproducir() {
+    reproductor.play().catch(error => {
+        console.log("No se pudo reproducir la canción:", error);
+    });
+}
+
+// SIGUIENTE CANCIÓN
+function siguienteCancion() {
+
+    indice = (indice + 1) % canciones.length;
+
+    cargarCancion();
+
+    reproducir();
+}
+
+// CANCIÓN ANTERIOR
+function anteriorCancion() {
+
+    indice = (indice - 1 + canciones.length) % canciones.length;
+
+    cargarCancion();
+
+    reproducir();
+}
+
+// PASAR AUTOMÁTICAMENTE CUANDO TERMINE
+reproductor.addEventListener("ended", function() {
+    siguienteCancion();
+});
+
+// CORAZONES FLOTANTES
+function crearCorazon() {
+
+    const corazon = document.createElement("div");
+
+    corazon.className = "corazon";
+    corazon.innerHTML = "❤️";
+
+    corazon.style.left = Math.random() * 100 + "vw";
+
+    corazon.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 7000);
+}
+
+setInterval(crearCorazon, 500);
+
+// CARGAR PRIMERA CANCIÓN
+cargarCancion();
+
+</script>
+
+</body>
+</html>
